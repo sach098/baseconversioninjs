@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body> 
+    <p>Base conversion </p>
+    Number:<input type="text" id="d1"> <br><br>
+    From:
+    <select id="from">
+        <option value="d">decimal number</option> 
+        <option value="b">Binary number</option>
+        <option value="o"> Octal number </option>
+        <option value="h">hexadecimal number</option>
+    </select>
+
+    to:
+    <select id="to">
+        <option value="d">decimal number</option>
+        <option value="b"> Binary number</option>
+        <option value="o"> octal number</option>
+        <option value="h"> hexadecimal</option>
+    </select>
+
+    <button type="button" onclick="cov()">convert</button>
+    result:<input type="text" id="res"><br><br>
+
+    <script>
+        function cov(){
+         let num=document.getElementById("d1").value.trim()
+         let userfromipt=document.getElementById("from").value
+         let usertoipt=document.getElementById("to").value
+         //alert("frominout="+userfromipt)
+         //alert("toinout="+usertoipt)
+
+
+         let result
+         let dec_num
+
+
+         if(userfromipt==="b"){
+            dec_num=parseInt(num, 2)
+         }
+
+         else if(userfromipt==="o"){
+            dec_num=parseInt(num, 8)
+         }
+
+         else if(userfromipt==="d"){
+            dec_num=parseInt(num, 10)
+         }
+
+         else  
+         {
+            dec_num=parseInt(num, 16)
+         }
+
+         // for two box
+
+         if(usertoipt==="b"){
+            result=dec_num.toString(2)
+         }
+
+         else if (usertoipt==="o"){
+            result=dec_num.toString(8)
+         }
+
+         else if (usertoipt==="d"){
+            result=dec_num.toString(10)
+         }
+
+         else{
+            result=dec_num.toString(16)
+         }
+
+         document.getElementById("res").value=result
+
+
+        }
+
+
+
+    </script>
+
+
+    
+</body>
+</html>
